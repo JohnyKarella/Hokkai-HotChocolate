@@ -10,7 +10,7 @@ window.HOKKAI = {
   iceCreamUrl: 'https://hokkai-ice-cream.onrender.com/',
 
   choc: {
-    brand: 'HOKKAI Chocolat',
+    brand: 'HOKKAI Chocolate',
     hero: {
       tag: 'New', eyebrow: '100% pure cacao hot chocolate',
       title: 'Liquid <em>velvet,</em> poured slow.',

@@ -572,3 +572,93 @@ body.menu-open .icesw, body.co-open .icesw { visibility: hidden; }
    and take no clicks. */
 .panel:not(.is-open) .enq__pane.is-on { visibility: inherit; }
 .panel:not(.is-open), .panel:not(.is-open) * { pointer-events: none !important; }
+
+/* =============================================================
+   v2.8 — mobile header & menu matched to the Ice Cream site:
+   • Ice Cream switch sits cleanly on the left of the pill bar
+   • Logo is centered (overrides style.css:781 3-col grid on mobile)
+   • No drips spilling over the mobile header pill edge
+   • Open menu has a full-width "Explore our Ice Cream" pill button
+============================================================= */
+@media (max-width: 860px) {
+  .header__inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    padding: 0 104px 0 56px;
+  }
+  .logo__img { height: 30px; }
+  .burger { right: 9px; width: 42px; height: 42px; margin-top: -21px; }
+  .burger span { left: 12px; right: 12px; }
+  .burger span:nth-child(1) { top: 17px; }
+  .burger span:nth-child(2) { top: 24px; }
+  body.menu-open .burger span:nth-child(1),
+  body.menu-open .burger span:nth-child(2) { top: 20.5px; }
+  .mcart { right: 57px; width: 42px; height: 42px; margin-top: -21px; }
+  .icesw {
+    left: calc(var(--pad) + 9px);
+    right: auto;
+    top: 23px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+  }
+  .icesw__ico { width: 36px; height: 36px; }
+  .icesw__ico svg { width: 28px; height: 28px; }
+  .icesw__drips { display: none; }
+  .hero .lead { margin-top: clamp(14px, 2.2vh, 20px); }
+
+  /* mobile menu pill banner button */
+  .mnav {
+    grid-template-rows: 1fr auto auto;
+    gap: 24px;
+    padding-top: calc(var(--head-h) + 38px);
+  }
+  .mnav__ice {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 9px 20px 9px 9px;
+    border-radius: 100px;
+    color: #fff;
+    background: linear-gradient(120deg, #a8344f 0%, #d95c7a 55%, #ee8fa4 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 -2px 0 rgba(90, 20, 40, .25), 0 18px 34px -16px rgba(150, 40, 70, .75);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s var(--ease), transform .8s var(--ease);
+  }
+  body.menu-open .mnav__ice { opacity: 1; transform: none; transition-delay: .45s; }
+  .mnav__iceico {
+    width: 46px;
+    height: 46px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fffdf7, #fbe9ec);
+    box-shadow: 0 4px 10px -4px rgba(90, 20, 40, .55);
+  }
+  .mnav__iceico svg { width: 34px; height: 34px; }
+  .mnav__icetxt { display: grid; line-height: 1.12; }
+  .mnav__icetxt small {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #ffe1a6;
+  }
+  .mnav__icetxt b {
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -.01em;
+    color: #fff;
+    text-shadow: 0 1px 0 rgba(90, 20, 40, .2);
+  }
+}
+@media (max-width: 400px) {
+  .logo__img { height: 27px; }
+  .mnav__link span { font-size: clamp(34px, 10vw, 44px); }
+  .mnav__link { padding: 18px 0; }
+  .mnav__icetxt b { font-size: 16.5px; }
+}
