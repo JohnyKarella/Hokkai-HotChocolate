@@ -7,7 +7,7 @@ window.HOKKAI = {
   site: 'choc',
   // the "Ice Cream" button in the menu bar switches to the HOKKAI Ice Cream website.
   // Change this to the live address once both sites are online, e.g. 'https://hokkai.in/'
-  iceCreamUrl: '../hokkai-ice-cream/index.html',
+  iceCreamUrl: 'https://hokkai-ice-cream.onrender.com/',
 
   choc: {
     brand: 'HOKKAI Chocolat',
